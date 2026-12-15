@@ -1,1 +1,353 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<title>TECNOINFO - Tecnologia senza segreti</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e19;color:#f4f8ff;font-family:Arial,sans-serif}
+header{background:#0d1928;padding:18px;border-bottom:1px solid #263c56;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#43b5ff}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+button{background:#173653;color:white;border:1px solid #315779;padding:12px;border-radius:9px;cursor:pointer}
+button:hover{background:#24547c}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{text-align:center;padding:55px 10px}
+h1{font-size:clamp(35px,7vw,60px)}
+h1 span{color:#43b5ff}
+p{color:#a5b8ce;line-height:1.6}
+input,textarea,select{width:100%;padding:14px;background:#111e30;color:white;border:1px solid #315779;border-radius:9px;margin:7px 0;font-size:16px}
+.search{display:flex;gap:8px;max-width:650px;margin:25px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#111e30;border:1px solid #263c56;border-radius:15px;padding:20px;margin:12px 0}
+.symbol{font-size:32px}
+.hidden{display:none!important}
+.spec{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #263c56}
+label{display:block;color:#a5b8ce;margin-top:15px}
+footer{text-align:center;padding:30px;border-top:1px solid #263c56;color:#a5b8ce}
+@media(max-width:600px){.search{flex-direction:column}nav button{font-size:12px;padding:9px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TECNOINFO<span>.</span></div>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('devices')">Dispositivi</button>
+<button onclick="show('compare')">Confronta</button>
+<button onclick="show('academy')">Academy</button>
+<button onclick="show('ai')">Tech AI</button>
+</nav>
+</header>
+<main>
+<section id="home">
+<div class="hero">
+<p style="color:#43b5ff">IL TUO UNIVERSO TECNOLOGICO</p>
+<h1>La tecnologia,<br><span>senza segreti.</span></h1>
+<p>Smartphone, tablet, computer e molto altro.</p>
+<div class="search">
+<input id="homeSearch" placeholder="Cerca un dispositivo...">
+<button onclick="search('homeSearch','searchResults')">CERCA 🔎</button>
+</div>
+<div id="searchResults"></div>
+</div>
+<h2>Esplora TECNOINFO</h2>
+<div class="grid">
+<div class="card"><div class="symbol">📱</div><h3>Dispositivi</h3><p>Scopri tutte le caratteristiche.</p><button onclick="show('devices')">Esplora</button></div>
+<div class="card"><div class="symbol">⚖️</div><h3>Confronti</h3><p>Confronta due dispositivi.</p><button onclick="show('compare')">Confronta</button></div>
+<div class="card"><div class="symbol">🎓</div><h3>Academy</h3><p>Impara come funziona la tecnologia.</p><button onclick="show('academy')">Impara</button></div>
+<div class="card"><div class="symbol">🧠</div><h3>Tech AI</h3><p>Il tuo assistente tecnologico.</p><button onclick="show('ai')">Scopri</button></div>
+<div class="card"><div class="symbol">💎</div><h3>Consulente</h3><p>Trova il dispositivo per il tuo budget.</p><button onclick="show('budget')">Inizia</button></div>
+<div class="card"><div class="symbol">✨</div><h3>Laboratorio</h3><p>Progetta il tuo smartphone.</p><button onclick="show('builder')">Crea</button></div>
+</div>
+</section>
+
+<section id="devices" class="hidden">
+<h1>📱 Dispositivi</h1>
+<p>Cerca smartphone, tablet, computer e componenti.</p>
+<input id="deviceSearch" placeholder="Scrivi marca o modello">
+<button onclick="search('deviceSearch','deviceResults')">Cerca dispositivo</button>
+<div id="deviceResults"></div>
+</section>
+
+<section id="compare" class="hidden">
+<h1>⚖️ Confronta dispositivi</h1>
+<div class="card">
+<label>Primo dispositivo</label>
+<input id="productA" placeholder="Es. iPhone 17 Pro">
+<label>Secondo dispositivo</label>
+<input id="productB" placeholder="Es. Samsung Galaxy S25 Ultra">
+<button onclick="compare()">CONFRONTA</button>
+<div id="compareResult"></div>
+</div>
+</section>
+
+<section id="academy" class="hidden">
+<h1>🎓 TECNOINFO Academy</h1>
+<p>Impara a conoscere la tecnologia.</p>
+<div class="grid">
+<div class="card"><h3>🧠 Processori</h3><p>CPU, GPU, NPU e chip.</p><button onclick="lesson('processore')">Scopri</button></div>
+<div class="card"><h3>📷 Fotocamere</h3><p>Megapixel, sensori e zoom.</p><button onclick="lesson('fotocamera')">Scopri</button></div>
+<div class="card"><h3>🖥️ Schermi</h3><p>OLED, AMOLED e Hz.</p><button onclick="lesson('display')">Scopri</button></div>
+<div class="card"><h3>🔋 Batterie</h3><p>mAh, ricarica e autonomia.</p><button onclick="lesson('batteria')">Scopri</button></div>
+</div>
+<div id="lessonResult" class="card hidden"></div>
+</section>
+
+<section id="ai" class="hidden">
+<h1>🧠 TECNOINFO Tech AI</h1>
+<div class="card">
+<p>Chiedi tutto quello che vuoi sulla tecnologia.</p>
+<textarea id="aiQuestion" rows="5" placeholder="Come funziona il chip di un iPhone?"></textarea>
+<button onclick="askAI()">INVIA DOMANDA</button>
+<div id="aiResult"></div>
+</div>
+</section>
+
+<section id="budget" class="hidden">
+<h1>💎 Consulente acquisti</h1>
+<div class="card">
+<label>Qual è il tuo budget in euro?</label>
+<input id="money" type="number" placeholder="Es. 500">
+<label>Che cosa cerchi?</label>
+<textarea id="needs" placeholder="Gaming, fotocamera, batteria, lavoro..."></textarea>
+<button onclick="recommend()">TROVA IL MIGLIORE</button>
+<div id="budgetResult"></div>
+</div>
+</section>
+
+<section id="builder" class="hidden">
+<h1>✨ Crea il tuo smartphone</h1>
+<div class="card">
+<label>Design</label>
+<select id="design">
+<option>Titanio nero</option>
+<option>Vetro trasparente</option>
+<option>Ceramica bianca</option>
+<option>Design futuristico</option>
+</select>
+<label>Processore</label>
+<select id="chip">
+<option>Top di gamma</option>
+<option>Gaming estremo</option>
+<option>Risparmio energetico</option>
+<option>Chip personalizzato</option>
+</select>
+<label>Fotocamera</label>
+<select id="camera">
+<option>48 MP</option>
+<option>50 MP</option>
+<option>108 MP</option>
+<option>200 MP</option>
+</select>
+<label>Batteria</label>
+<select id="battery">
+<option>4000 mAh</option>
+<option>5000 mAh</option>
+<option>6000 mAh</option>
+<option>7000 mAh</option>
+</select>
+<label>Display</label>
+<select id="screen">
+<option>OLED 120 Hz</option>
+<option>AMOLED 120 Hz</option>
+<option>LTPO 144 Hz</option>
+</select>
+<label>RAM</label>
+<select id="ram">
+<option>8 GB</option>
+<option>12 GB</option>
+<option>16 GB</option>
+<option>24 GB</option>
+</select>
+<button onclick="createPhone()">GENERA IL MIO TELEFONO</button>
+<div id="phoneResult"></div>
+</div>
+</section>
+
+<section id="xray" class="hidden">
+<h1>🔬 TECNOINFO X-RAY</h1>
+<div class="card">
+<p>Esplora i componenti interni dei dispositivi.</p>
+<button onclick="lesson('componenti')">SCOPRI I COMPONENTI</button>
+<div id="xrayResult"></div>
+</div>
+</section>
+
+<section id="app" class="hidden">
+<h1>📲 TECNOINFO APP</h1>
+<div class="card">
+<p>La nostra applicazione sarà installabile direttamente dal browser Android.</p>
+<p>Prepareremo la versione PWA con icona, schermata iniziale e modalità applicazione.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<h3>TECNOINFO<span style="color:#43b5ff">.</span></h3>
+<p>La tecnologia, senza segreti.</p>
+<p>© 2026 TECNOINFO</p>
+</footer>
+
+<script>
+const products=[
+{
+name:"Samsung Galaxy S25 Ultra",
+brand:"Samsung",
+category:"Smartphone",
+chip:"Snapdragon 8 Elite",
+camera:"200 MP principale",
+screen:"AMOLED 120 Hz",
+battery:"5000 mAh",
+ram:"12 GB"
+},
+{
+name:"iPhone 17 Pro",
+brand:"Apple",
+category:"Smartphone",
+chip:"A19 Pro",
+camera:"48 MP Fusion",
+screen:"OLED ProMotion",
+battery:"Da verificare",
+ram:"Da verificare"
+},
+{
+name:"Google Pixel 10 Pro",
+brand:"Google",
+category:"Smartphone",
+chip:"Google Tensor G5",
+camera:"50 MP principale",
+screen:"LTPO OLED",
+battery:"Da verificare",
+ram:"16 GB"
+}
+];
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+const section=document.getElementById(id);
+if(section)section.classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+function search(inputId,resultId){
+const q=document.getElementById(inputId).value.trim().toLowerCase();
+const result=document.getElementById(resultId);
+if(!q){
+result.textContent="Scrivi un modello o un marchio.";
+return;
+}
+const found=products.filter(p=>
+Object.values(p).join(" ").toLowerCase().includes(q)
+);
+if(!found.length){
+result.innerHTML="<div class='card'><h3>Nessun risultato</h3><p>Il catalogo attuale è dimostrativo. Il database completo verrà collegato successivamente.</p></div>";
+return;
+}
+result.innerHTML=found.map(p=>`
+<div class="card">
+<h2>${p.name}</h2>
+${Object.entries(p).slice(1).map(([k,v])=>`
+<div class="spec">
+<span>${k}</span><b>${v}</b>
+</div>`).join("")}
+</div>`).join("");
+}
+
+function compare(){
+const a=document.getElementById("productA").value.trim().toLowerCase();
+const b=document.getElementById("productB").value.trim().toLowerCase();
+const pa=products.find(p=>p.name.toLowerCase()===a);
+const pb=products.find(p=>p.name.toLowerCase()===b);
+const result=document.getElementById("compareResult");
+if(!pa||!pb){
+result.innerHTML="<p>Inserisci i nomi esatti dei due modelli presenti nel catalogo dimostrativo.</p>";
+return;
+}
+result.innerHTML=`
+<div class="card">
+<h2>CONFRONTO</h2>
+<h3>${pa.name} VS ${pb.name}</h3>
+${["chip","camera","screen","battery","ram"].map(k=>`
+<div class="spec">
+<span>${k}</span>
+<b>${pa[k]} / ${pb[k]}</b>
+</div>`).join("")}
+</div>`;
+}
+
+function askAI(){
+const q=document.getElementById("aiQuestion").value.trim();
+const result=document.getElementById("aiResult");
+if(!q)return;
+result.innerHTML=`
+<div class="card">
+<h3>TECNOINFO AI</h3>
+<p>La chat è pronta come interfaccia dimostrativa!</p>
+<p>Per rispondere davvero alla domanda "${q.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}" dovremo collegare un servizio di intelligenza artificiale tramite un server sicuro.</p>
+</div>`;
+}
+
+function recommend(){
+const money=document.getElementById("money").value;
+const needs=document.getElementById("needs").value;
+const result=document.getElementById("budgetResult");
+if(!money||Number(money)<=0){
+result.textContent="Inserisci un budget valido.";
+return;
+}
+result.innerHTML=`
+<div class="card">
+<h3>IL TUO PROFILO</h3>
+<p>Budget: ${Number(money)} €</p>
+<p>Preferenze: ${needs.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</p>
+<p>Il sistema è pronto per essere collegato a un catalogo di prezzi e dispositivi aggiornati.</p>
+</div>`;
+}
+
+function createPhone(){
+const ids=["design","chip","camera","battery","screen","ram"];
+const result=document.getElementById("phoneResult");
+result.innerHTML=`
+<div class="card">
+<h2>✨ IL TUO SMARTPHONE</h2>
+<p>Il progetto che hai ideato:</p>
+${ids.map(id=>`
+<div class="spec">
+<span>${id.toUpperCase()}</span>
+<b>${document.getElementById(id).value}</b>
+</div>`).join("")}
+<p>Il tuo dispositivo virtuale è stato creato!</p>
+</div>`;
+}
+
+const lessons={
+processore:"Il processore è il cervello del dispositivo. La CPU esegue le istruzioni, la GPU gestisce la grafica e la NPU accelera alcune operazioni di intelligenza artificiale. In molti smartphone questi componenti sono integrati in un unico SoC.",
+fotocamera:"I megapixel indicano il numero di punti che formano una fotografia. Ma non sono tutto! Contano anche sensore, apertura, obiettivo, stabilizzazione e software.",
+display:"OLED significa che ogni pixel può emettere luce autonomamente. AMOLED utilizza una matrice attiva. Gli Hz indicano quante volte al secondo lo schermo si aggiorna.",
+batteria:"I mAh indicano la capacità elettrica della batteria. L'autonomia dipende anche dal processore, dallo schermo, dal software e dalla connessione.",
+componenti:"Dentro uno smartphone troviamo scheda madre, processore, RAM, memoria interna, batteria, fotocamere, sensori, antenne e circuiti di alimentazione."
+};
+
+function lesson(id){
+const box=document.getElementById("lessonResult");
+const xray=document.getElementById("xrayResult");
+const content=`
+<h3>${id.toUpperCase()}</h3>
+<p>${lessons[id]}</p>`;
+if(box){
+box.classList.remove("hidden");
+box.innerHTML=content;
+}
+if(xray)xray.innerHTML=content;
+}
+
+console.log("TECNOINFO avviato!");
+</script>
+</body>
+</html>
+
